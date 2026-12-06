@@ -1,0 +1,14 @@
+name: ModelForge checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  experiment-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install huggingface-hub==2.6.0 pyarrow==26.0.1 scikit-learn==1.7.0 psutil==7.0.0 httpx==0.28.1 pytest==9.2.0
+      - run: python -m pytest -q
